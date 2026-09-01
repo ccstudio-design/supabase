@@ -380,8 +380,8 @@ class Aura {
       const k = 1 - Math.exp(-3.2 * dt);
       for (const key in T) this._studio[key] += (T[key] - this._studio[key]) * k;
       S.light.mode = this._studio.light;
-      S.light.env = mix(1.20, 0.82 * 1.62, this._studio.light);
-      S.light.key = mix(1.15, 0.72, this._studio.light);
+      S.light.env = mix(1.45, 0.82 * 1.62, this._studio.light);
+      S.light.key = mix(1.30, 0.72, this._studio.light);
     }
     const dip = 1 - Math.sin(Math.PI * sat(S.light.mode)) * 0.55;
     const wantLight = S.light.mode >= 0.5;

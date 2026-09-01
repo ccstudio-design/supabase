@@ -360,7 +360,7 @@ export function timeline(p, S, time = 0) {
 
     /* ═════════ 08 ONE FORM ═════════════════════════════════════ */
     case 'oneform': {
-      L.mode = 0; L.env = 1.30; L.key = 1.3; L.fill = 1.2;
+      L.mode = 0; L.env = 1.55; L.key = 1.45; L.fill = 1.2;
       B.pool = 0.050; B.fog = 0.016;
       PO.vignette = 0.56; PO.grain = 0.038;
 
@@ -429,8 +429,8 @@ export function timeline(p, S, time = 0) {
       B.pool = mix(mix(mix(0.050, 0.062, seg(t, 0.10, 0.30)), 0.012, seg(t, 0.44, 0.60)), 0.205, lb);
       B.horizon = mix(mix(0.0, 0.30, seg(t, 0.10, 0.30)), 0.55, seg(t, 0.44, 0.60)) * (1 - lb);
       if (lb > 0) B.pool = mix(0.19, 0.205, lb);
-      L.env = mix(1.30, 0.82 * 1.62, lb);
-      L.key = mix(1.3, 0.7, lb);
+      L.env = mix(1.55, 0.82 * 1.62, lb);
+      L.key = mix(1.45, 0.7, lb);
       PO.vignette = mix(0.56, 0.46, lb);
       PO.grain = mix(0.038, 0.028, lb);
 
@@ -493,7 +493,7 @@ export function timeline(p, S, time = 0) {
       C.target.set(0, mix(0.02, -0.10, e), 0);
       C.fov = mix(33, 28, e);
 
-      L.mode = 0; L.env = 1.20; L.key = 1.15; L.fill = 1.0;
+      L.mode = 0; L.env = 1.45; L.key = 1.30; L.fill = 1.0;
       S.wipe.from = 'titanium'; S.wipe.to = 'titanium';
       L.rectI = 6.0;
       L.rectX = Math.sin(time * 0.22) * 2.6;

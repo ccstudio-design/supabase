@@ -363,9 +363,10 @@ export class Materials {
     T.brushRough = tex(heightToGray(brushH, S, 0.24, 0.72), { repeat: 1 });
     T.brushNormal = tex(heightToNormal(brushH, S, 2.2));
 
+    // bead blast is a fine tooth, not a hammered finish — keep it small and shallow
     const blastH = blastedField(M, 33);
-    T.blastRough = tex(heightToGray(blastH, M, 0.36, 0.78));
-    T.blastNormal = tex(heightToNormal(blastH, M, 2.6));
+    T.blastRough = tex(heightToGray(blastH, M, 0.46, 0.60), { repeat: 10, aniso: 16 });
+    T.blastNormal = tex(heightToNormal(blastH, M, 1.0), { repeat: 10, aniso: 16 });
 
     const peelH = peelField(M, 71);
     T.peelNormal = tex(heightToNormal(peelH, M, 1.5));
@@ -479,10 +480,10 @@ float auraEdge = 0.0;
         break;
 
       case 'titaniumRaw':
-        m = P({ color: 0xa6a7a3, metalness: 1, roughness: 0.52 });
+        m = P({ color: 0xb0b1ad, metalness: 1, roughness: 0.44 });
         m.roughnessMap = T.blastRough;
         m.normalMap = T.blastNormal;
-        m.normalScale = new THREE.Vector2(0.55, 0.55);
+        m.normalScale = new THREE.Vector2(0.25, 0.25);
         break;
 
       case 'graphite':
@@ -544,7 +545,7 @@ float auraEdge = 0.0;
       case 'fabricSilver':
         m = P({ color: 0x8f959a, metalness: 0.04, roughness: 0.94 });
         m.sheen = 1; m.sheenRoughness = 0.72; m.sheenColor = new THREE.Color(0xc4c9cd);
-        m.normalMap = T.knitNormal; m.normalScale = new THREE.Vector2(0.45, 0.45);
+        m.normalMap = T.knitNormal; m.normalScale = new THREE.Vector2(0.62, 0.62);
         m.roughnessMap = T.knitRough;
         break;
 

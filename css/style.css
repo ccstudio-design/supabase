@@ -19,6 +19,7 @@
 
 :root{
   --ink: 236,237,238;
+  --bg: 8,8,9;
   --dim: 0.42;
   --mono: "SF Mono", "Menlo", "Roboto Mono", ui-monospace, monospace;
   --disp: "Unbounded", "Inter", system-ui, sans-serif;
@@ -55,7 +56,7 @@ body{
   pointer-events:none;
   transition:color 1.1s var(--ease);
 }
-#ui.light{ --ink: 18,19,20; --dim:0.5; }
+#ui.light{ --ink: 18,19,20; --bg: 246,247,248; --dim:0.5; }
 
 /* ── HUD ─────────────────────────────────────────────────────── */
 .hud{ position:absolute; inset:0; opacity:0; transition:opacity .9s var(--ease); }
@@ -118,6 +119,8 @@ body{
 }
 .lab b{ font-weight:400; opacity:.92; display:block; }
 .lab i{ font-style:normal; opacity:.46; display:block; }
+/* a halo so an annotation reads over bright metal and over the void alike */
+.lab b, .lab i{ text-shadow: 0 0 7px rgba(var(--bg),.85), 0 0 2px rgba(var(--bg),.7); }
 .lab.right{ transform-origin:0 0; }
 .lab.left{ text-align:right; }
 

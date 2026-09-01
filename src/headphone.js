@@ -85,7 +85,7 @@ export class Headphone {
 
     // ── scan line ─────────────────────────────────────────────
     this.scan = new THREE.Mesh(
-      new THREE.PlaneGeometry(4.6, 0.085),
+      new THREE.PlaneGeometry(5.2, 0.062),
       new THREE.MeshBasicMaterial({
         map: scanTexture(), transparent: true, opacity: 0,
         blending: THREE.AdditiveBlending, depthTest: false, depthWrite: false,
@@ -174,11 +174,13 @@ export class Headphone {
 
   /** physical material change: a clipping-plane wipe sweeping top → bottom */
   setWipe(from, to, t) {
-    if (t <= 0) { if (this.preset !== from) this.setPreset(from); return; }
-    if (t >= 1) { if (this.preset !== to) this.setPreset(to); return; }
+    // terminal branches must also tear down an in-flight wipe, in either direction
+    if (t <= 0) { if (this.wipeActive || this.preset !== from) this.setPreset(from); return; }
+    if (t >= 1) { if (this.wipeActive || this.preset !== to) this.setPreset(to); return; }
 
     if (this.wipeFrom !== from || this.wipeTo !== to) {
-      this.wipeFrom = from; this.wipeTo = to; this.preset = to;
+      // stay on `from` until the wipe completes, so the t >= 1 branch actually fires
+      this.wipeFrom = from; this.wipeTo = to; this.preset = from;
       for (const p of this.exterior) {
         p.mesh.material = this._mat(p, from, 'A');
         p.twin.material = this._mat(p, to, 'B');
@@ -199,7 +201,7 @@ export class Headphone {
       p.twin.material.clippingPlanes = upper;
     }
     this.scan.position.y = y;
-    this.scan.material.opacity = Math.sin(Math.PI * sat(t)) * 0.85 + 0.15;
+    this.scan.material.opacity = Math.sin(Math.PI * sat(t)) * 0.52 + 0.10;
   }
 
   faceScan(camera) {
