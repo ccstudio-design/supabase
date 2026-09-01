@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>AURA ONE — Engineered to disappear.</title>
+<meta name="description" content="AURA ONE. An interactive product film." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23e8eaec' stroke-width='1.2'/%3E%3C/svg%3E" />
+<link rel="preload" href="./fonts/Unbounded-200-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="./fonts/Inter-200-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="./css/style.css" />
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three/three.module.js",
+    "three/addons/": "./vendor/three/addons/"
+  }
+}
+</script>
+</head>
+<body>
+
+<div id="gl"></div>
+
+<div id="ui">
+
+  <!-- ── chrome ─────────────────────────────────────────────── -->
+  <div class="hud" id="hud">
+    <div class="hud-tl"><span class="mark">AURA ONE</span></div>
+    <div class="hud-tr">
+      <span class="ro" id="roT">T 0.000</span>
+      <span class="ro" id="roCam">CAM 32.0</span>
+    </div>
+    <div class="hud-bl"><span class="chapter" id="chapter">01 DARKNESS</span></div>
+    <div class="hud-br">
+      <span class="ro" id="roXY">X 0.00 · Y 0.00</span>
+      <span class="ro" id="roD">Ø 40.0 MM</span>
+    </div>
+  </div>
+
+  <!-- ── scroll hint ────────────────────────────────────────── -->
+  <div class="hint" id="hint">
+    <span>SCROLL</span>
+    <i class="hintline"></i>
+  </div>
+
+  <!-- ── technical labels (3d tracked) ──────────────────────── -->
+  <svg id="leaders" aria-hidden="true"></svg>
+  <div id="labels"></div>
+
+  <!-- ── DOM typography moments ─────────────────────────────── -->
+  <div class="stage">
+
+    <div class="mom mom-presents" id="momPresents">
+      <div class="ln"><span>AURA</span></div>
+      <div class="ln"><span>PRESENTS</span></div>
+    </div>
+
+    <div class="mom mom-core" id="momCore">
+      <div class="ln"><span>40 MM CUSTOM DRIVER</span></div>
+      <div class="ln"><span>5 – 40,000 HZ</span></div>
+      <div class="ln"><span>0.01% DISTORTION</span></div>
+    </div>
+
+    <div class="mom mom-material" id="momMaterial">
+      <div class="ln word"><span id="matWord">TITANIUM</span></div>
+      <div class="ln sub"><span id="matSub">GRADE 5 · 0.8 MM · BEAD BLASTED</span></div>
+    </div>
+
+    <div class="mom mom-final" id="momFinal">
+      <div class="ln tag"><span>Designed for what comes next.</span></div>
+      <div class="ln sub"><span>40 MM DRIVER · 5–40,000 HZ · 62 H · TITANIUM · 249 G</span></div>
+    </div>
+
+    <button class="explore" id="explore" type="button"><span>EXPLORE</span></button>
+
+    <div class="picker" id="picker">
+      <button data-preset="titanium" class="on" type="button">TITANIUM</button>
+      <button data-preset="ceramic" type="button">CERAMIC</button>
+      <button data-preset="transparent" type="button">TRANSPARENT</button>
+    </div>
+
+  </div>
+
+  <!-- ── rail ───────────────────────────────────────────────── -->
+  <div class="rail" id="rail">
+    <div class="rail-line"></div>
+    <div class="rail-ticks" id="railTicks"></div>
+    <div class="rail-mark" id="railMark"><i></i></div>
+    <div class="rail-pct" id="railPct">00</div>
+  </div>
+
+</div>
+
+<!-- ── cursor ───────────────────────────────────────────────── -->
+<div id="cursor"><i class="cdot"></i><i class="cring"></i></div>
+
+<!-- ── loader ───────────────────────────────────────────────── -->
+<div id="loader">
+  <div class="lbox">
+    <div class="lbar"><i id="lbarFill"></i></div>
+    <div class="lstat" id="lstat">LOADING TYPE</div>
+  </div>
+</div>
+
+<noscript><div class="nojs">AURA ONE requires JavaScript and WebGL.</div></noscript>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
