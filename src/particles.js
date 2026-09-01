@@ -88,7 +88,7 @@ void main(){
     vec3 d = wp - uCloud;
     float L = max(length(d), 0.0001);
     vec3 dir = d / L;
-    float radius = mix(1.1, 6.7, aRand);
+    float radius = mix(0.95, 3.90, aRand * aRand * 0.7 + aRand * 0.3);
     float ang = uSwirl * (0.7 + aRand * 1.7) * (0.4 + age);
     float cs = cos(ang), sn = sin(ang);
     dir.xz = mat2(cs, -sn, sn, cs) * dir.xz;
@@ -105,7 +105,7 @@ void main(){
   gl_PointSize = clamp(sz * uPix / max(d, 0.35), 0.55, 11.0);
 
   float fadeIn  = smoothstep(0.0, 0.10, age);
-  float fadeOut = 1.0 - smoothstep(0.66, 1.0, age) * 0.62;
+  float fadeOut = 1.0 - smoothstep(0.72, 1.0, age) * 0.34;
   vA = fadeIn * fadeOut * aBright * (0.55 + aRand * 0.55);
 }
 `;

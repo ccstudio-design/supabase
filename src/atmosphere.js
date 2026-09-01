@@ -175,9 +175,10 @@ export function buildGlow() {
   c.width = c.height = 128;
   const g = c.getContext('2d');
   const grd = g.createRadialGradient(64, 64, 0, 64, 64, 64);
-  grd.addColorStop(0, 'rgba(255,255,255,1)');
-  grd.addColorStop(0.22, 'rgba(228,236,255,0.55)');
-  grd.addColorStop(0.55, 'rgba(180,196,220,0.14)');
+  grd.addColorStop(0, 'rgba(255,255,255,0.92)');
+  grd.addColorStop(0.16, 'rgba(232,239,255,0.42)');
+  grd.addColorStop(0.42, 'rgba(186,200,224,0.11)');
+  grd.addColorStop(0.72, 'rgba(150,166,190,0.03)');
   grd.addColorStop(1, 'rgba(0,0,0,0)');
   g.fillStyle = grd; g.fillRect(0, 0, 128, 128);
   const t = new THREE.CanvasTexture(c);

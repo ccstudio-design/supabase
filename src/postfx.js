@@ -39,7 +39,7 @@ const FinalShader = {
       float r = length(q);
 
       // ── lateral chromatic aberration, edges only ──────────
-      float k = uChroma * 0.0011 * smoothstep(0.22, 0.82, r);
+      float k = uChroma * 0.00082 * smoothstep(0.24, 0.86, r);
       vec2 dir = normalize(q + 1e-6) / vec2(uAspect, 1.0);
       vec3 col;
       col.r = texture2D(tDiffuse, uv - dir * k).r;

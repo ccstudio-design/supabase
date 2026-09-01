@@ -106,7 +106,11 @@ fully offline. To go back to the CDN, swap the import map in `index.html` for:
 **Performance.** One `EffectComposer` on a half-float 4× MSAA target. Bokeh is
 only enabled during the macro run and the material passes, where it earns its
 cost. Device pixel ratio starts at 2 and steps down by 0.25 if the rolling frame
-average passes 21 ms. Shadows are cast by six parts, not 146.
+average passes 21 ms. Shadows are cast by six parts, not 146. The mirrored floor
+renders at 0.75× viewport and only exists in the final segment. Materials are
+shared per kind, not per part — 146 meshes, about two dozen material instances,
+and every preset (plus its clipped wipe variant) is compiled during the loader
+so the first material change never hitches.
 
 **No motion blur, anywhere.** The only softening in the film is photographic
 depth of field.

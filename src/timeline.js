@@ -116,6 +116,7 @@ export function timeline(p, S, time = 0) {
   S.dust = 0; S.glow.amount = 0; S.rings.opacity = 0; S.rings.final = 0;
   S.lattice.opacity = 0; S.reflector = 0;
   B.grid = 0; B.horizon = 0; B.pulse = 0; B.noise = 0.4; B.fog = 0.02; B.cx = 0.5; B.cy = 0.5;
+  B.pool = 0; B.light = 0;
   PO.bokeh = 0; PO.flash = 0; PO.flashR = 0; PO.exposure = 1; PO.chroma = 1;
   PO.bloom = 0.42; PO.contrast = 1.04; PO.grain = 0.045; PO.vignette = 0.62;
   L.rectI = 0; L.mode = 0;
@@ -270,7 +271,7 @@ export function timeline(p, S, time = 0) {
 
       // the body turns to particles; the right driver survives
       D.body = seg(t, 0.56, 0.93);
-      D.glow = 0.9;
+      D.glow = 0.55;
       D.dir.set(-1, 0, 0); D.grad = 0.26;
       PT.on = D.body > 0.0005;
       PT.opacity = 1; PT.camBias = 0.4;
@@ -295,7 +296,7 @@ export function timeline(p, S, time = 0) {
       C.fov = mix(40, 37, e);
       S.parallax = 0.22;
 
-      L.env = 0.55; L.key = 0.8; L.fill = 1.4; L.mode = 0;
+      L.env = 0.42; L.key = 0.7; L.fill = 0.85; L.mode = 0;
       P.E = 1; P.core = 1; P.bodyVisible = false; P.vib = smoothstep(0.06, 0.3, t);
       D.body = 1; PT.on = true;
       PT.opacity = 1 - smoothstep(0.10, 0.42, t);
@@ -308,9 +309,10 @@ export function timeline(p, S, time = 0) {
       S.rings.opacity = smoothstep(0.08, 0.20, t);
       S.lattice.opacity = smoothstep(0.10, 0.28, t) * 0.9;
       S.lattice.amp = 0.16;
-      S.glow.amount = smoothstep(0.10, 0.30, t) * (0.55 + 0.45 * Math.sin(wave * 6.2831 * 2.6));
+      S.glow.amount = smoothstep(0.10, 0.30, t) * (0.48 + 0.34 * Math.sin(wave * 6.2831 * 2.6));
       S.glow.pos.set(0, 0, 0);
-      B.pulse = S.glow.amount * 0.55;
+      S.glow.size = 1.30;
+      B.pulse = S.glow.amount * 0.30;
 
       // the final wave, straight through the lens
       S.rings.final = seg(t, 0.80, 1.0);
@@ -448,13 +450,18 @@ export function timeline(p, S, time = 0) {
       C.target.set(0, mix(-0.02, 0.02, inn), 0);
       C.fov = mix(mix(34, 46, inn), 33, out);
 
-      L.mode = 0; L.env = 1.15; L.key = 1.0; L.fill = 1.5;
-      B.pool = 0.030; B.fog = 0.020; B.noise = 0.90;
+      // the lightbox of ONE FORM drains back to void as the object comes apart
+      const fade = 1 - inOutSine(seg(t, 0.02, 0.32));
+      L.mode = fade; B.light = fade;
+      L.env = mix(1.15, 0.82 * 1.62, fade);
+      L.key = mix(1.0, 0.7, fade);
+      L.fill = 1.4;
+      B.pool = mix(0.022, 0.195, fade); B.fog = 0.020; B.noise = 0.90;
 
       const dOut = seg(t, 0.03, 0.42);
       const dIn = seg(t, 0.68, 0.97);
       const dv = Math.max(dOut - dIn, 0);
-      D.body = dv; D.core = dv; D.glow = 1.15;
+      D.body = dv; D.core = dv; D.glow = 0.62;
       D.grad = 0.26; D.freq = 1.45;
       D.dir.set(-0.55, 0.72, 0.42).normalize();
 
@@ -487,6 +494,7 @@ export function timeline(p, S, time = 0) {
       C.fov = mix(33, 28, e);
 
       L.mode = 0; L.env = 1.20; L.key = 1.15; L.fill = 1.0;
+      S.wipe.from = 'titanium'; S.wipe.to = 'titanium';
       L.rectI = 6.0;
       L.rectX = Math.sin(time * 0.22) * 2.6;
 
@@ -497,7 +505,7 @@ export function timeline(p, S, time = 0) {
       P.tilt = Math.sin(time * 0.31) * 0.010;
 
       tx('auraFinal', seg(t, 0.10, 0.50), 0, {
-        sweep: ((time * 0.10) % 1.6) - 0.3, sweepAmt: 0.30,
+        sweep: ((time * 0.10) % 1.6) - 0.3, sweepAmt: 0.30, light: L.mode,
       });
       DM.final = [seg(t, 0.46, 0.70), 0];
       DM.explore = seg(t, 0.48, 0.70) * (1 - smoothstep(0.976, 0.985, p));

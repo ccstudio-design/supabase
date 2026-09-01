@@ -147,7 +147,7 @@ export const TEXT_SPECS = [
   { id: 'theCore', text: 'THE CORE.', height: 0.46, tracking: 0.065, pos: [-1.75, -0.62, 0], rot: [0, Math.PI / 2, 0] },
   { id: 'oneForm', text: 'ONE FORM.', height: 0.60, tracking: 0.08, pos: [0, 1.8, -1.6] },
   { id: 'fromNothing', text: 'DESIGNED\nFROM NOTHING.', height: 1.05, tracking: 0.06, pos: [0.15, 0.1, -1.65] },
-  { id: 'auraFinal', text: 'AURA ONE', height: 1.12, tracking: 0.16, pos: [0, -0.08, -1.7], color: 0.82 },
+  { id: 'auraFinal', text: 'AURA ONE', height: 1.12, tracking: 0.16, pos: [0, -0.08, -1.7], color: 0.82, dark: true },
 ];
 
 export function buildTexts() {

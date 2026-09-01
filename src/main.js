@@ -16,6 +16,13 @@ import { timeline, makeState, MATERIAL_WORDS } from './timeline.js';
 import { sat, clamp, mix, smoothstep, damp } from './utils.js';
 
 const DESIGN_ASPECT = 1.65;
+
+/** the studio that belongs to each material, for the interactive tail */
+const STUDIO = {
+  titanium: { light: 0, pool: 0.060, horizon: 0.18 },
+  ceramic: { light: 0, pool: 0.022, horizon: 0.44 },
+  transparent: { light: 1, pool: 0.200, horizon: 0.00 },
+};
 const DEG = Math.PI / 180;
 
 const nextFrame = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
@@ -77,6 +84,7 @@ class Aura {
     this.interactive = false;
     this.livePreset = 'titanium';
     this.wipeFrom = null; this.wipeT = 1;
+    this._studio = { light: 0, pool: 0.060, horizon: 0.18 };
   }
 
   async boot() {
@@ -332,6 +340,10 @@ class Aura {
     /* ── interactive tail ─────────────────────────────────── */
     this.interactive = p >= LOCK_AT;
     ui.setPicker(S.dom.picker);
+    if (S.dom.picker && this._pickerShown !== this.livePreset) {
+      this._pickerShown = this.livePreset;
+      for (const o of document.querySelectorAll('#picker button')) o.classList.toggle('on', o.dataset.preset === this.livePreset);
+    }
 
     // release inertia, always settling back to a symmetrical rest
     if (this.dragging) {
@@ -363,6 +375,14 @@ class Aura {
     camera.updateMatrixWorld();
 
     /* ── lighting ─────────────────────────────────────────── */
+    if (this.interactive) {
+      const T = STUDIO[this.livePreset] || STUDIO.titanium;
+      const k = 1 - Math.exp(-3.2 * dt);
+      for (const key in T) this._studio[key] += (T[key] - this._studio[key]) * k;
+      S.light.mode = this._studio.light;
+      S.light.env = mix(1.20, 0.82 * 1.62, this._studio.light);
+      S.light.key = mix(1.15, 0.72, this._studio.light);
+    }
     const dip = 1 - Math.sin(Math.PI * sat(S.light.mode)) * 0.55;
     const wantLight = S.light.mode >= 0.5;
     if (wantLight !== this._envLight) {
@@ -435,6 +455,16 @@ class Aura {
       u.uCamBias.value.copy(camera.position).normalize().multiplyScalar(S.particles.camBias * 2.4);
     }
 
+    /* ── the interactive studio follows the material ──────── */
+    if (this.interactive) {
+      S.backdrop.light = this._studio.light;
+      S.backdrop.pool = this._studio.pool;
+      S.backdrop.horizon = this._studio.horizon;
+      S.post.vignette = mix(0.58, 0.46, this._studio.light);
+    } else {
+      this._studio.light = 0; this._studio.pool = 0.060; this._studio.horizon = 0.18;
+    }
+
     /* ── atmosphere ───────────────────────────────────────── */
     this.backdrop.set(S.backdrop, this.time, w / h);
     this.dust.material.uniforms.uTime.value = this.time;
@@ -446,7 +476,7 @@ class Aura {
       this.glowSprite.position.copy(S.glow.pos);
       this.glowSprite.scale.setScalar(S.glow.size);
       this.glowSprite.quaternion.copy(camera.quaternion);
-      this.glowSprite.material.opacity = S.glow.amount * 0.85;
+      this.glowSprite.material.opacity = S.glow.amount * 0.30;
     }
 
     /* ── core system ──────────────────────────────────────── */
@@ -479,6 +509,11 @@ class Aura {
       const t = this.texts[id], st = S.texts[id];
       if (!st) { t.set(0, 0); continue; }
       t.set(st.r, st.e, st.o || {});
+    }
+    if (this.interactive) {
+      // the hero wordmark flips to dark ink when the studio goes white
+      const t3 = this.texts.auraFinal;
+      if (t3 && t3.dark) t3.uniforms.uColor.value.copy(t3.base).lerp(t3.dark, this._studio.light);
     }
 
     /* ── optics ───────────────────────────────────────────── */

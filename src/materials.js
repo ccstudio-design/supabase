@@ -429,7 +429,7 @@ float auraEdge = 0.0;
     float _f = auraField(vAuraWP);
     float _thr = uDissolve * 1.34 - 0.17;
     if (_f < _thr) discard;
-    auraEdge = smoothstep(_thr + 0.085, _thr + 0.004, _f);
+    auraEdge = smoothstep(_thr + 0.034, _thr + 0.002, _f);
   }
 `)
         .replace('#include <opaque_fragment>', `#include <opaque_fragment>
@@ -542,9 +542,9 @@ float auraEdge = 0.0;
         break;
 
       case 'fabricSilver':
-        m = P({ color: 0x9ba1a6, metalness: 0.08, roughness: 0.92 });
-        m.sheen = 1; m.sheenRoughness = 0.55; m.sheenColor = new THREE.Color(0xd6dade);
-        m.normalMap = T.knitNormal; m.normalScale = new THREE.Vector2(0.8, 0.8);
+        m = P({ color: 0x8f959a, metalness: 0.04, roughness: 0.94 });
+        m.sheen = 1; m.sheenRoughness = 0.72; m.sheenColor = new THREE.Color(0xc4c9cd);
+        m.normalMap = T.knitNormal; m.normalScale = new THREE.Vector2(0.45, 0.45);
         m.roughnessMap = T.knitRough;
         break;
 
@@ -587,8 +587,9 @@ float auraEdge = 0.0;
         break;
 
       case 'diaphragm':
-        m = P({ color: 0x1c1e24, metalness: 0.6, roughness: 0.22 });
-        m.clearcoat = 1; m.clearcoatRoughness = 0.08;
+        // satin, not mirror — a clearcoat of 1 blows the key straight out
+        m = P({ color: 0x1c1e24, metalness: 0.6, roughness: 0.28 });
+        m.clearcoat = 0.6; m.clearcoatRoughness = 0.24;
         break;
 
       case 'flex':
