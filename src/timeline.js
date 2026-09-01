@@ -138,8 +138,8 @@ export function timeline(p, S, time = 0) {
     /* ═════════ 01 DARKNESS ═════════════════════════════════════ */
     case 'darkness': {
       const e = smootherstep(0, 1, t);
-      C.pos.set(mix(0.55, 0.80, e), mix(0.12, 0.20, e), mix(3.90, 3.65, e));
-      C.target.set(0, -0.06, 0);
+      C.pos.set(mix(0.64, 0.94, e), mix(0.14, 0.24, e), mix(4.58, 4.30, e));
+      C.target.set(0, 0.12, 0);
       C.fov = 32;
       L.env = mix(0.012, 0.060, e);
       L.key = 0; L.fill = 0.10;
@@ -159,9 +159,9 @@ export function timeline(p, S, time = 0) {
       // arc orbit at radius 3.74
       const a0 = Math.atan2(0.80, 3.65), a1 = Math.atan2(2.30, 2.95);
       const ang = mix(a0, a1, e);
-      const R = 3.74;
-      C.pos.set(Math.sin(ang) * R, mix(0.20, 0.62, e), Math.cos(ang) * R);
-      C.target.set(0, mix(-0.06, -0.02, e), 0);
+      const R = mix(4.40, 4.32, e);
+      C.pos.set(Math.sin(ang) * R, mix(0.24, 0.72, e), Math.cos(ang) * R);
+      C.target.set(0, mix(0.12, 0.10, e), 0);
       C.fov = mix(32, 34, e);
 
       const lm = inOutSine(seg(t, 0.50, 0.74));
@@ -290,9 +290,9 @@ export function timeline(p, S, time = 0) {
     /* ═════════ 06 THE CORE ═════════════════════════════════════ */
     case 'core': {
       const e = smootherstep(0, 1, t);
-      C.pos.set(mix(1.90, 1.12, e), mix(0.00, 0.03, e), mix(0.00, 0.07, e));
+      C.pos.set(mix(1.90, 0.94, e), mix(0.00, 0.03, e), mix(0.00, 0.07, e));
       C.target.set(0, 0, 0);
-      C.fov = 40;
+      C.fov = mix(40, 37, e);
       S.parallax = 0.22;
 
       L.env = 0.55; L.key = 0.8; L.fill = 1.4; L.mode = 0;
@@ -500,7 +500,7 @@ export function timeline(p, S, time = 0) {
         sweep: ((time * 0.10) % 1.6) - 0.3, sweepAmt: 0.30,
       });
       DM.final = [seg(t, 0.46, 0.70), 0];
-      DM.explore = seg(t, 0.66, 0.90) * (1 - smoothstep(0.985, 0.999, p));
+      DM.explore = seg(t, 0.48, 0.70) * (1 - smoothstep(0.976, 0.985, p));
       DM.picker = p >= 0.985;
       S.dust = 0.30;
       S.parallax = 0.05;

@@ -134,11 +134,22 @@ export class Headphone {
         this.mats.get(this._matKind(p, name), p.core ? 'core' : 'body', 'B');
       }
     }
+    const lower = [this.planeLower], upper = [this.planeUpper];
     for (const name of PRESET_NAMES) {
       for (const p of this.exterior) {
         p.mesh.material = this._mat(p, name, 'A');
         p.twin.material = this._mat(p, name, 'B');
         p.twin.visible = true;
+      }
+      // both halves of a wipe: clipped and unclipped
+      for (const p of this.exterior) {
+        p.mesh.material.clippingPlanes = lower;
+        p.twin.material.clippingPlanes = upper;
+      }
+      renderer.compile(scene, camera);
+      for (const p of this.exterior) {
+        p.mesh.material.clippingPlanes = null;
+        p.twin.material.clippingPlanes = null;
       }
       renderer.compile(scene, camera);
     }

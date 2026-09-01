@@ -122,7 +122,7 @@ void main(){
   float a = 1.0 - d2 * 4.0;
   a *= a;
   vec3 col = mix(vec3(0.78, 0.81, 0.87), vec3(1.0, 0.98, 0.94), vSpark);
-  gl_FragColor = vec4(col * a * vA * uOpacity * 0.42, 1.0);
+  gl_FragColor = vec4(col * a * vA * uOpacity * 0.85, 1.0);
 }
 `;
 
@@ -195,7 +195,7 @@ export class Particles {
     this.uniforms = {
       uParts: { value: this.tex },
       uPartCount: { value: this.partCount },
-      uPix: { value: 1 }, uSize: { value: 0.0052 },
+      uPix: { value: 1 }, uSize: { value: 0.0145 },
       uExpand: { value: 0 }, uSwirl: { value: 0 },
       uCloud: { value: new THREE.Vector3(0, 0, 0) },
       uCamBias: { value: new THREE.Vector3(0, 0, 0) },

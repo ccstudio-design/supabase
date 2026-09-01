@@ -136,7 +136,7 @@ void main(){
   if (d > 0.25) discard;
   float a = (1.0 - d * 4.0);
   a *= a;
-  gl_FragColor = vec4(vec3(0.80, 0.83, 0.88) * a * vA * uAmount * 0.55, 1.0);
+  gl_FragColor = vec4(vec3(0.80, 0.83, 0.88) * a * vA * uAmount * 0.95, 1.0);
 }
 `;
 

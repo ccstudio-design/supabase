@@ -168,9 +168,11 @@ class Aura {
     scene.add(rings, lattice);
 
     // mirrored floor
+    // mirror buffer at 0.75× the viewport
     const floor = this.floor = new Reflector(new THREE.PlaneGeometry(46, 46), {
-      textureWidth: 1024, textureHeight: 1024, clipBias: 0.004,
-      shader: FloorShader, multisample: 0,
+      textureWidth: Math.round(window.innerWidth * 0.75),
+      textureHeight: Math.round(window.innerHeight * 0.75),
+      clipBias: 0.004, shader: FloorShader, multisample: 0,
     });
     floor.rotation.x = -Math.PI / 2;
     floor.position.y = -1.06;
@@ -238,13 +240,14 @@ class Aura {
       if (this.dragging) {
         const dx = e.clientX - this.lastX;
         this.lastX = e.clientX;
-        this.dragVel += dx * 0.00042;
+        this.dragRot += dx * 0.0046;
+        this.dragVel = dx * 0.0046;
       }
     }, { passive: true });
 
     el.addEventListener('pointerdown', (e) => {
       if (!this.interactive) return;
-      this.dragging = true; this.lastX = e.clientX;
+      this.dragging = true; this.lastX = e.clientX; this.dragVel = 0;
       el.setPointerCapture(e.pointerId);
     });
     const up = () => { this.dragging = false; };
@@ -277,6 +280,7 @@ class Aura {
     this.renderer.setSize(w, h);
     this.camera.aspect = w / h;
     this.post.setSize(w, h, this.dpr);
+    if (this.floor) this.floor.getRenderTarget().setSize(Math.round(w * 0.75), Math.round(h * 0.75));
     this.particles.uniforms.uPix.value = h * this.dpr;
     this.dust.material.uniforms.uPix.value = (h * this.dpr) / 900;
     this.lattice.material.uniforms.uPix.value = h * this.dpr;
@@ -329,11 +333,15 @@ class Aura {
     this.interactive = p >= LOCK_AT;
     ui.setPicker(S.dom.picker);
 
-    // drag inertia, always returning to a symmetrical rest
-    if (!this.dragging) this.dragVel *= Math.exp(-2.4 * dt);
-    this.dragRot += this.dragVel;
-    this.dragRot = damp(this.dragRot, 0, this.dragging ? 0.4 : 1.5, dt);
-    if (!this.interactive) { this.dragRot = damp(this.dragRot, 0, 6, dt); this.dragVel *= 0.85; }
+    // release inertia, always settling back to a symmetrical rest
+    if (this.dragging) {
+      this.dragVel *= Math.exp(-6.0 * dt);
+    } else {
+      this.dragRot += this.dragVel;
+      this.dragVel *= Math.exp(-3.4 * dt);
+      this.dragRot = damp(this.dragRot, 0, 1.15, dt);
+    }
+    if (!this.interactive) { this.dragRot = damp(this.dragRot, 0, 6, dt); this.dragVel *= 0.82; }
 
     /* ── camera ───────────────────────────────────────────── */
     const k = 1 - Math.exp(-14 * dt);
@@ -365,14 +373,15 @@ class Aura {
     scene.environmentRotation.y = S.light.envRot;
 
     this.key.intensity = S.light.key * 0.85;
-    this.key.castShadow = S.light.key > 0.05;
     this.rect.intensity = S.light.rectI;
     this.rect.position.x = S.light.rectX;
     this.rect.lookAt(0, -0.1, 0);
 
     const d = camera.position.length();
-    this.fill.position.copy(camera.position);
-    this.fill.intensity = S.light.fill * d * d * 0.045 * mix(1, 1.35, S.light.mode);
+    this.fill.position.copy(camera.position)
+      .addScaledVector(new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0), -0.34 * d * 0.22)
+      .addScaledVector(new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 1), 0.30 * d * 0.22);
+    this.fill.intensity = S.light.fill * d * d * 0.040 * mix(1, 1.35, S.light.mode);
 
     /* ── product ──────────────────────────────────────────── */
     hp.root.rotation.y = this.dragRot + this.mouseS.x * (this.interactive ? 0.075 : 0) + S.product.rotY;

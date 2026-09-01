@@ -15,7 +15,8 @@ function cv(w, h) {
 function tex(canvas, { repeat = 1, srgb = false, aniso = 8 } = {}) {
   const t = new THREE.CanvasTexture(canvas);
   t.wrapS = t.wrapT = THREE.RepeatWrapping;
-  t.repeat.set(repeat, repeat);
+  if (Array.isArray(repeat)) t.repeat.set(repeat[0], repeat[1]);
+  else t.repeat.set(repeat, repeat);
   t.anisotropy = aniso;
   if (srgb) t.colorSpace = THREE.SRGBColorSpace;
   t.needsUpdate = true;
@@ -371,9 +372,10 @@ export class Materials {
 
     T.windNormal = tex(heightToNormal(windingField(M), M, 3.2));
 
+    // the knit runs around the cup, so the tile is stretched to square the loops
     const knitH = knitField(M);
-    T.knitNormal = tex(heightToNormal(knitH, M, 2.4));
-    T.knitRough = tex(heightToGray(knitH, M, 0.78, 0.99));
+    T.knitNormal = tex(heightToNormal(knitH, M, 2.4), { repeat: [4.4, 1.2] });
+    T.knitRough = tex(heightToGray(knitH, M, 0.78, 0.99), { repeat: [4.4, 1.2] });
 
     T.pcbMap = tex(pcbCanvas(M), { srgb: true });
     T.pcbNormal = tex(heightToNormal(pcbHeight(M), M, 1.4));
@@ -609,9 +611,7 @@ float auraEdge = 0.0;
         break;
 
       case 'led':
-        m = new THREE.MeshBasicMaterial({ color: 0xf2f6ff });
-        this.all.push(m);
-        return m;
+        return this.inject(new THREE.MeshBasicMaterial({ color: 0xf2f6ff }), group);
 
       case 'engrave':
         m = P({ color: 0xd6dbe0, metalness: 0.85, roughness: 0.72, transparent: true, opacity: 0.9 });

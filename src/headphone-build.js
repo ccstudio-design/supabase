@@ -326,23 +326,23 @@ export function buildHeadphone() {
     .arc(0.0, 0.094, 0.238, 26 * DEG, 90 * DEG, 16), 72);
 
   G.padRing = lathe(prof()
-    .to(0.300, -0.048).to(0.300, -0.060)
-    .arc(0.312, -0.060, 0.012, Math.PI, Math.PI * 1.5, 4)
-    .to(0.462, -0.072)
-    .arc(0.462, -0.060, 0.012, -Math.PI / 2, 0, 4)
-    .to(0.474, -0.048), 64);
+    .to(0.292, -0.046).to(0.292, -0.058)
+    .arc(0.304, -0.058, 0.012, Math.PI, Math.PI * 1.5, 4)
+    .to(0.436, -0.070)
+    .arc(0.436, -0.058, 0.012, -Math.PI / 2, 0, 4)
+    .to(0.448, -0.046), 64);
 
   // technical-knit cushion over memory foam — pillow section
   G.cushion = lathe(prof()
     .to(0.176, -0.064)
     .arc(0.196, -0.064, 0.020, Math.PI, Math.PI * 1.42, 5)
-    .arc(0.322, -0.186, 0.096, Math.PI * 1.42, Math.PI * 1.88, 10)
-    .arc(0.448, -0.092, 0.082, Math.PI * 1.88, Math.PI * 2.36, 10)
-    .to(0.474, -0.058)
-    .arc(0.462, -0.058, 0.012, 0, Math.PI / 2, 4)
-    .to(0.330, -0.046)
-    .arc(0.330, -0.062, 0.016, Math.PI / 2, Math.PI, 5)
-    .to(0.314, -0.062).to(0.176, -0.056), 72);
+    .arc(0.300, -0.182, 0.092, Math.PI * 1.42, Math.PI * 1.88, 10)
+    .arc(0.408, -0.090, 0.078, Math.PI * 1.88, Math.PI * 2.36, 10)
+    .to(0.436, -0.056)
+    .arc(0.424, -0.056, 0.012, 0, Math.PI / 2, 4)
+    .to(0.318, -0.044)
+    .arc(0.318, -0.060, 0.016, Math.PI / 2, Math.PI, 5)
+    .to(0.302, -0.060).to(0.176, -0.056), 72);
 
   G.meshDisc = lathe(prof().to(0.0001, -0.026).to(0.206, -0.026).to(0.206, -0.020).to(0.0001, -0.020), 56);
   G.damper = lathe(prof().to(0.150, -0.014).to(0.212, -0.014).to(0.212, -0.008).to(0.150, -0.008), 48);
@@ -500,7 +500,7 @@ export function buildHeadphone() {
       for (let i = 0; i < S.length; i++) {
         const sx = S[i][0], sy = S[i][1] * th - th * 0.5 - 0.006;
         posArr.push(p[j].x + B.x * sx + N.x * sy, p[j].y + B.y * sx + N.y * sy, p[j].z + B.z * sx + N.z * sy);
-        uvArr.push(i / (S.length - 1), j / (p.length - 1));
+        uvArr.push((i / (S.length - 1)) * 0.22, (j / (p.length - 1)) * 2.6);
         norArr.push(0, 0, 1);
       }
     }
@@ -567,7 +567,7 @@ export function buildHeadphone() {
       const a = (i / 4) * Math.PI * 2 + Math.PI / 4;
       add({
         name: `padMagnet_${side}_${i}`, geo: G.magnetPill, kind: 'magnet', frame,
-        pos: [Math.cos(a) * 0.386, -0.056, Math.sin(a) * 0.386],
+        pos: [Math.cos(a) * 0.366, -0.054, Math.sin(a) * 0.366],
         axis: -0.58, radial: 0.10, dE: 0.66, dS: 0.02,
       });
     }
@@ -586,7 +586,7 @@ export function buildHeadphone() {
       const a = (i / 3) * Math.PI * 2 + 1.9;
       add({
         name: `padClip_${side}_${i}`, geo: G.padClip, kind: 'plastic', frame,
-        pos: [Math.cos(a) * 0.352, -0.052, Math.sin(a) * 0.352], rot: [0, -a, 0],
+        pos: [Math.cos(a) * 0.330, -0.050, Math.sin(a) * 0.330], rot: [0, -a, 0],
         axis: -0.48, radial: 0.12, dE: 0.64, dS: 0.04,
       });
     }
