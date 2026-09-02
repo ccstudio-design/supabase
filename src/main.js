@@ -13,7 +13,7 @@ import { PostFX } from './postfx.js';
 import { Overlay, setLoader } from './overlay.js';
 import { Scroll, LOCK_AT } from './scroll.js';
 import { timeline, makeState, MATERIAL_WORDS } from './timeline.js';
-import { sat, clamp, mix, smoothstep, damp } from './utils.js';
+import { sat, clamp, mix, smoothstep, damp, DEG } from './utils.js';
 
 const DESIGN_ASPECT = 1.65;
 
@@ -23,7 +23,6 @@ const STUDIO = {
   ceramic: { light: 0, pool: 0.022, horizon: 0.44 },
   transparent: { light: 1, pool: 0.200, horizon: 0.00 },
 };
-const DEG = Math.PI / 180;
 
 const nextFrame = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
 

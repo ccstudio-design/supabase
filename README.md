@@ -15,6 +15,16 @@ open http://localhost:5174
 
 Static site, ES modules, no build step.
 
+`build-artifact.mjs` folds the whole thing into one self-contained HTML file
+(modules concatenated into a single inline module, CSS and both typefaces
+embedded, Three resolved through an import map) for hosting anywhere that takes
+a single page:
+
+```
+node build-artifact.mjs           # dist/aura-one.html   — Three from jsdelivr
+node build-artifact.mjs --local   # dist/aura-local.html — Three from vendor/
+```
+
 ---
 
 ## The film

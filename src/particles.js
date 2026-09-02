@@ -27,7 +27,7 @@ function geometryArea(geo) {
   return area;
 }
 
-const VERT = /* glsl */`
+const PARTICLE_VERT = /* glsl */`
 precision highp float;
 attribute vec3 aLocal;
 attribute vec3 aNormal;
@@ -110,7 +110,7 @@ void main(){
 }
 `;
 
-const FRAG = /* glsl */`
+const PARTICLE_FRAG = /* glsl */`
 precision highp float;
 uniform float uOpacity;
 varying float vA;
@@ -205,7 +205,7 @@ export class Particles {
 
     const m = new THREE.ShaderMaterial({
       uniforms: this.uniforms,
-      vertexShader: VERT, fragmentShader: FRAG,
+      vertexShader: PARTICLE_VERT, fragmentShader: PARTICLE_FRAG,
       transparent: true, depthWrite: false, depthTest: true,
       blending: THREE.CustomBlending,
       blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor,

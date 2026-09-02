@@ -1,12 +1,12 @@
 // ── AURA ONE · monumental type, in the scene, physically revealed ─
 import * as THREE from 'three';
 
-const VERT = /* glsl */`
+const TEXT_VERT = /* glsl */`
 varying vec2 vUv;
 void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }
 `;
 
-const FRAG = /* glsl */`
+const TEXT_FRAG = /* glsl */`
 precision highp float;
 uniform sampler2D uMap;
 uniform vec3  uColor;
@@ -106,7 +106,7 @@ export class Text3D {
 
     const mat = new THREE.ShaderMaterial({
       uniforms: this.uniforms,
-      vertexShader: VERT, fragmentShader: FRAG,
+      vertexShader: TEXT_VERT, fragmentShader: TEXT_FRAG,
       transparent: true, depthWrite: false, depthTest: true,
       side: THREE.DoubleSide, toneMapped: false,
     });

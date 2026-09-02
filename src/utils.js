@@ -1,6 +1,8 @@
 // ── AURA ONE · math + timing primitives ─────────────────────────
 import * as THREE from 'three';
 
+export const DEG = Math.PI / 180;
+
 export const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 export const sat = (v) => v < 0 ? 0 : v > 1 ? 1 : v;
 export const mix = (a, b, t) => a + (b - a) * t;
@@ -60,8 +62,6 @@ export function dampV3(cur, target, lambda, dt) {
 }
 
 // ── vector helpers ──────────────────────────────────────────────
-const _a = new THREE.Vector3(), _b = new THREE.Vector3();
-
 /** catmull-rom through points, t in [0,1] */
 export function spline(points, t, out) {
   const n = points.length - 1;

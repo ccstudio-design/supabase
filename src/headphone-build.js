@@ -2,9 +2,7 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import * as BGU from 'three/addons/utils/BufferGeometryUtils.js';
-import { mulberry32 } from './utils.js';
-
-const DEG = Math.PI / 180;
+import { mulberry32, DEG } from './utils.js';
 
 /* ── product constants ─────────────────────────────────────────── */
 export const DIM = {
